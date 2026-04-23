@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anshu Yadav — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ──────────────────────────────────────────────
+       RESET & BASE
+    ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:        #ffffff;
+      --bg:           #f8f9fb;
+      --surface:      #ffffff;
+      --border:       #e4e8ef;
+      --text-primary: #0f172a;
+      --text-muted:   #64748b;
+      --accent:       #2563eb;
+      --accent-light: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --radius-sm:    6px;
+      --radius-md:    12px;
+      --radius-lg:    18px;
+      --shadow-sm:    0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+      --shadow-md:    0 4px 16px rgba(0,0,0,.08);
+      --transition:   .2s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ──────────────────────────────────────────────
+       TYPOGRAPHY HELPERS
+    ────────────────────────────────────────────── */
+    h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; }
+    h3 { font-size: 1.05rem; font-weight: 600; }
+    p  { color: var(--text-muted); }
+
+    a  { text-decoration: none; color: inherit; }
+
+    /* ──────────────────────────────────────────────
+       LAYOUT UTILITY
+    ────────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section { padding: 5rem 0; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+    }
+
+    /* ──────────────────────────────────────────────
+       NAVBAR
+    ────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Mobile nav hamburger (CSS-only toggle) */
+    .nav-toggle { display: none; }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+        gap: 1rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+
+      .nav-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--text-primary);
+        border-radius: 2px;
+        transition: var(--transition);
+      }
+    }
+
+    /* ──────────────────────────────────────────────
+       HERO SECTION
+    ────────────────────────────────────────────── */
+    #hero {
+      padding: 6rem 0 5rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+
+    .hero-text { max-width: 580px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+    }
+
+    .hero-title { margin-bottom: 0.75rem; }
+
+    .hero-title span { color: var(--accent); }
+
+    .hero-headline {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* Avatar initials */
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -2px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 2rem; }
+      .hero-avatar { width: 90px; height: 90px; font-size: 1.8rem; }
+    }
+
+    /* ──────────────────────────────────────────────
+       SKILLS SECTION
+    ────────────────────────────────────────────── */
+    #skills { background: var(--bg); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .skill-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .skill-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ──────────────────────────────────────────────
+       PROJECTS SECTION
+    ────────────────────────────────────────────── */
+    #projects { background: var(--white); border-top: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .project-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      color: var(--text-primary);
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.25rem;
+      transition: gap var(--transition);
+    }
+
+    .project-link:hover { gap: 8px; }
+
+    .project-link svg { flex-shrink: 0; }
+
+    /* ──────────────────────────────────────────────
+       CONTACT SECTION
+    ────────────────────────────────────────────── */
+    #contact {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      max-width: 560px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-box h2 { margin-bottom: 0.5rem; }
+    .contact-box p  { margin-bottom: 2rem; }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1.1rem;
+      transition: all var(--transition);
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ──────────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────────── */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer span { color: #ef4444; }
+
+    /* ──────────────────────────────────────────────
+       DIVIDER
+    ────────────────────────────────────────────── */
+    .divider { width: 48px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0.75rem 0 2.5rem; }
+
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════ -->
+  <nav>
+    <div class="container nav-inner">
+      <a class="nav-logo" href="#hero">Anshu<span>.</span></a>
+
+      <!-- Mobile hamburger (visual only — JS toggles .nav-links) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Open to internships &amp; opportunities
+        </div>
+
+        <h1 class="hero-title">Hi, I'm <span>Anshu Yadav</span></h1>
+
+        <p class="hero-headline">Aspiring Software Developer · BCA Student · Java &amp; .NET Learner</p>
+
+        <p class="hero-desc">
+          I'm a BCA student passionate about software development, currently learning
+          Java, OOP concepts, and .NET technologies. I enjoy building practical
+          projects and continuously improving my coding skills.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <!-- folder icon -->
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+            </svg>
+            View Projects
+          </a>
+          <a href="resume.pdf" download class="btn btn-outline">
+            <!-- download icon -->
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m-4-4l4 4 4-4"/>
+            </svg>
+            Download Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-avatar" aria-label="Initials AY">AY</div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SKILLS SECTION
+  ════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-label">Tech Stack</span>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <div class="divider"></div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <span class="skill-icon">☕</span>
+          <p class="skill-name">Java</p>
+          <p class="skill-sub">OOP · Collections · Basics</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🔷</span>
+          <p class="skill-name">C# &amp; .NET</p>
+          <p class="skill-sub">Fundamentals &amp; Applications</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🗄️</span>
+          <p class="skill-name">SQL</p>
+          <p class="skill-sub">CRUD · Joins · Normalization</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🌿</span>
+          <p class="skill-name">Git &amp; GitHub</p>
+          <p class="skill-sub">Version Control · Collaboration</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">🌐</span>
+          <p class="skill-name">HTML &amp; CSS</p>
+          <p class="skill-sub">Basic Web Development</p>
+        </div>
+
+        <div class="skill-card">
+          <span class="skill-icon">💡</span>
+          <p class="skill-name">Problem Solving</p>
+          <p class="skill-sub">Algorithms · Logic Building</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       PROJECTS SECTION
+  ════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-label">My Work</span>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="divider"></div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <p class="project-num">Project 01</p>
+          <h3>Resume Builder Web App</h3>
+          <p>A web application that lets users easily create and customize professional resumes through an interactive interface. Focused on clean layout and print-ready output.</p>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <a href="https://github.com/Developeranshu25" target="_blank" rel="noopener" class="project-link">
+            View on GitHub
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <p class="project-num">Project 02</p>
+          <h3>Expense Tracker</h3>
+          <p>A daily expense management application that helps users track spending, set budgets, and visualize their financial activity with categorized records and summaries.</p>
+          <div class="tag-row">
+            <span class="tag">Java</span>
+            <span class="tag">OOP</span>
+            <span class="tag">Collections</span>
+          </div>
+          <a href="https://github.com/Developeranshu25" target="_blank" rel="noopener" class="project-link">
+            View on GitHub
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <p class="project-num">Project 03</p>
+          <h3>BizFlow — Database Project</h3>
+          <p>A SQL-based business management system featuring user authentication, product catalogues, and relational data modelling with normalization, joins, and CRUD operations.</p>
+          <div class="tag-row">
+            <span class="tag">SQL</span>
+            <span class="tag">Database Design</span>
+            <span class="tag">Normalization</span>
+          </div>
+          <a href="https://github.com/Developeranshu25" target="_blank" rel="noopener" class="project-link">
+            View on GitHub
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       CONTACT SECTION
+  ════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span class="section-label" style="margin-bottom: 1rem;">Get In Touch</span>
+        <h2>Let's Connect</h2>
+        <p>I'm actively looking for internship and project opportunities. Whether you have a question or just want to say hi, my inbox is always open!</p>
+
+        <div class="contact-links">
+
+          <a href="mailto:aankurydv@gmail.com" class="contact-link">
+            <!-- mail icon -->
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            aankurydv@gmail.com
+          </a>
+
+          <a href="https://github.com/Developeranshu25" target="_blank" rel="noopener" class="contact-link">
+            <!-- github icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            github.com/Developeranshu25
+          </a>
+
+        </div>
+
+        <a href="resume.pdf" download class="btn btn-primary" style="margin: 0 auto; display: inline-flex;">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m-4-4l4 4 4-4"/>
+          </svg>
+          Download Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <p>Designed &amp; built with <span>♥</span> by Anshu Yadav &nbsp;·&nbsp; India</p>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       JAVASCRIPT — Mobile nav toggle
+  ════════════════════════════════════════ -->
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      const open = links.style.display === 'flex';
+      links.style.display = open ? 'none' : 'flex';
+    });
+
+    // Close nav when a link is clicked on mobile
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { links.style.display = 'none'; });
+    });
+  </script>
+
+</body>
+</html>
